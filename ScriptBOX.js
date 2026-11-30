@@ -127,7 +127,7 @@ if (e.key === "Enter") {
    window.location.href = `${ENLACE}?texto=${encodeURIComponent(TextLimp)}`;
       buscador.value = '';
 
-    } else if (ENLACE.includes('pelisflix')) {
+    } else if (ENLACE.includes('lamovie.la')) {
   window.location.href = `https://lamovie.github.io/La-Movie-Delux/AUX.html?titulo=${NN}&url=${ENLACE}`;      
      buscador.value = '';    
         } else {
@@ -375,7 +375,7 @@ Lista.addEventListener('click', (event) => {
      window.location.href = `${ENLACE}?texto=${encodeURIComponent(TextLimp)}`;
       buscador.value = '';
 
-    } else if (ENLACE.includes('pelisflix')) {
+    } else if (ENLACE.includes('lamovie.la')) {
   window.location.href = `https://lamovie.github.io/La-Movie-Delux/AUX.html?titulo=${NN}&url=${ENLACE}`;     
     buscador.value = '';     
         } else {
