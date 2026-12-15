@@ -131,11 +131,19 @@ if (e.key === "Enter") {
   window.location.href = `https://lamovie.github.io/La-Movie-Delux/AUX.html?titulo=${NN}&url=${ENLACE}`;      
      buscador.value = '';    
         } else {
-      var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);   
+      var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);  
+       
       var TITULO = inputLimpio;
-      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : matchedItem.href;
+      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`;
       
-      window.location.href = domain;
+      var domain2 = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : matchedItem.href;
+      
+      if (matchedItem.href.includes('movie')) {
+   window.location.href = domain;
+      } else if (matchedItem.href.includes('drama')) {
+   window.location.href = domain2;    
+      }
+      
       audio.pause();
       buscador.value = '';
     }
@@ -379,10 +387,19 @@ Lista.addEventListener('click', (event) => {
   window.location.href = `https://lamovie.github.io/La-Movie-Delux/AUX.html?titulo=${NN}&url=${ENLACE}`;     
     buscador.value = '';     
         } else {
-        var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);   
-      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : ENLACE;
+        var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);  
+         
+      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`;
       
-      window.location.href = domain;
+      var domain2 = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : ENLACE;
+      
+  if (ENLACE.includes('movie')) {
+  window.location.href = domain;
+  
+     } else if (ENLACE.includes('drama')) {
+   window.location.href = domain2;
+    }
+    
       audio.pause();
       buscador.value = '';
     } 
