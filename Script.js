@@ -81,8 +81,14 @@ if (e.key === "Enter") {
     }
 
     var CADENA = ['play.vidyard', 'dropbox.com', 'okpeliz.com', '.mp4'];
+   
     
-    if (ENLACE.includes('google.com/file')) {
+ if (ENLACE.includes('github')) {
+    window.location.href = ENLACE; 
+    audio.pause();  
+    buscador.value = ''; 
+    Lista.style.display = 'none';
+      } else if (ENLACE.includes('google.com/file')) {
       var URL = ENLACE.replace(/view.*/, 'preview');
       Pantalla.style.display = 'block';
       Pantalla.src = URL;
@@ -108,7 +114,7 @@ if (e.key === "Enter") {
       if (NN.includes('🧋')) {
      NN = NN.replace('🧋', '');
    window.location.href = `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`;           
-        }  
+        }    
 
     } else if (NN.includes('Tv')) {
       Pantalla.style.display = 'block';
@@ -138,9 +144,9 @@ if (e.key === "Enter") {
       
       var domain2 = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : matchedItem.href;
       
-      if (matchedItem.href.includes('movie')) {
+      if (ENLACE.includes('movie')) {
    window.location.href = domain;
-      } else if (matchedItem.href.includes('drama')) {
+      } else if (ENLACE.includes('drama')) {
    window.location.href = domain2;    
       }
       
@@ -338,7 +344,12 @@ Lista.addEventListener('click', (event) => {
 
     var CADENA = ['play.vidyard', 'dropbox.com', 'okpeliz.com', '.mp4'];
   
-    if (ENLACE.includes('google.com/file')) {
+ if (ENLACE.includes('github')) {
+    window.location.href = ENLACE; 
+    audio.pause();  
+    buscador.value = ''; 
+    Lista.style.display = 'none';
+      } else if (ENLACE.includes('google.com/file')) {
       var URL = ENLACE.split('view?usp')[0] + 'preview';
       Pantalla.style.display = 'block';
       Pantalla.src = URL; 
