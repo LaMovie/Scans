@@ -140,14 +140,12 @@ if (e.key === "Enter") {
       var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);  
        
       var TITULO = inputLimpio;
-      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`;
-      
       var domain2 = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : matchedItem.href;
       
-      if (ENLACE.includes('movie')) {
-   window.location.href = domain;
-      } else if (ENLACE.includes('drama')) {
-   window.location.href = domain2;    
+  if (ENLACE.includes('/movie/')) {
+        window.location.href = `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`; 
+      } else if (ENLACE.includes('/drama/')) {
+   window.location.href = domain2; 
       }
       
       audio.pause();
@@ -400,16 +398,13 @@ Lista.addEventListener('click', (event) => {
         } else {
         var isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);  
          
-      var domain = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`;
-      
       var domain2 = !isMobile ? ENLACE.replace('latino.solo-latino', 'h5.swplayer') : ENLACE;
       
-  if (ENLACE.includes('movie')) {
-  window.location.href = domain;
-  
-     } else if (ENLACE.includes('drama')) {
-   window.location.href = domain2;
-    }
+  if (ENLACE.includes('/movie/')) {
+        window.location.href = `https://lamovie.github.io/La-Movie-Delux/PLAY.html?titulo=${NN}`; 
+      } else if (ENLACE.includes('/drama/')) {
+   window.location.href = domain2; 
+      }
     
       audio.pause();
       buscador.value = '';
